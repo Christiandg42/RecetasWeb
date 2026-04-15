@@ -1,0 +1,236 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+}
+
+/* SOLO para las páginas antiguas que usen <header> */
+header {
+    background: linear-gradient(90deg, #2c3e50, #34495e);
+    padding: 18px 28px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* OJO: quitamos estilos globales de nav y nav a porque chocan con Bootstrap */
+
+/* CONTENEDOR PROPIO */
+.app-container {
+    max-width: 1000px;
+    margin: 40px auto;
+    background-color: white;
+    padding: 40px;
+    border-radius: 14px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+
+h1 {
+    margin-top: 0;
+    margin-bottom: 20px;
+    color: #2c3e50;
+    font-size: 36px;
+    text-align: left;
+}
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+}
+
+.home-center {
+    text-align: center;
+}
+
+.home-center h1,
+.home-center p {
+    text-align: center;
+}
+
+/* Botones propios */
+a.boton,
+.boton {
+    display: inline-block;
+    background-color: #3498db;
+    color: white;
+    text-decoration: none;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.2s ease;
+    font-family: inherit;
+}
+
+a.boton:hover,
+.boton:hover {
+    background-color: #2980b9;
+    transform: translateY(-1px);
+    color: white;
+    text-decoration: none;
+}
+
+a.boton-secundario,
+.boton-secundario {
+    background-color: #7f8c8d;
+    color: white;
+}
+
+a.boton-secundario:hover,
+.boton-secundario:hover {
+    background-color: #626e70;
+    color: white;
+}
+
+a.boton-peligro,
+.boton-peligro {
+    background-color: #e74c3c;
+    color: white;
+}
+
+a.boton-peligro:hover,
+.boton-peligro:hover {
+    background-color: #c0392b;
+    color: white;
+}
+
+.acciones {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.acciones-centro {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.mensaje-ok {
+    background-color: #dff0d8;
+    color: #2e7d32;
+    padding: 12px 14px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    border-left: 5px solid #2e7d32;
+}
+
+.error {
+    color: #c0392b;
+    font-size: 14px;
+    margin-top: 6px;
+    margin-bottom: 8px;
+}
+
+/* Tablas propias, pero sin tocar todas las tablas de Bootstrap */
+.tabla-propia {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.tabla-propia th,
+.tabla-propia td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.tabla-propia th {
+    background-color: #ecf0f1;
+    color: #2c3e50;
+}
+
+.tabla-propia tr:nth-child(even) {
+    background-color: #fafafa;
+}
+
+.tabla-propia tr:hover {
+    background-color: #f1f7fb;
+}
+
+/* Formularios propios */
+.form-propio {
+    margin-top: 10px;
+}
+
+.form-propio label {
+    display: block;
+    margin-top: 14px;
+    margin-bottom: 6px;
+    font-weight: bold;
+    color: #2c3e50;
+}
+
+.form-propio input,
+.form-propio textarea,
+.form-propio select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+    font-family: inherit;
+    background-color: white;
+}
+
+.form-propio input:focus,
+.form-propio textarea:focus,
+.form-propio select:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.15);
+}
+
+.form-propio textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+.detalle p {
+    margin: 10px 0;
+    line-height: 1.7;
+}
+
+.detalle strong {
+    color: #2c3e50;
+}
+
+a {
+    transition: 0.2s ease;
+}
+
+@media (max-width: 768px) {
+    .app-container {
+        margin: 20px;
+        padding: 24px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    a.boton,
+    .boton {
+        width: 100%;
+        text-align: center;
+    }
+
+    .acciones,
+    .acciones-centro {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

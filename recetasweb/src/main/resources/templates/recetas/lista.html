@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Listado de recetas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body class="bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+        <a class="navbar-brand" th:href="@{/}">RecetasWeb</a>
+
+        <div class="navbar-nav me-auto">
+            <a class="nav-link" th:href="@{/}">Inicio</a>
+            <a class="nav-link active" th:href="@{/recetas}">Recetas</a>
+            <a class="nav-link" th:href="@{/categorias}" sec:authorize="hasRole('ADMIN')">Categorías</a>
+        </div>
+
+        <div class="d-flex align-items-center gap-3">
+            <span class="text-white">
+                Usuario: <span sec:authentication="name"></span>
+            </span>
+
+            <form th:action="@{/logout}" method="post" style="display:inline;">
+                <button type="submit" class="btn btn-outline-light btn-sm">
+                    Cerrar sesión
+                </button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+        <h1 class="mb-0">Listado de recetas</h1>
+        <a class="btn btn-primary" th:href="@{/recetas/nueva}">Nueva receta</a>
+    </div>
+
+    <!-- FILTROS -->
+    <div class="mb-3 d-flex gap-2 flex-wrap">
+        <a class="btn btn-outline-primary" th:href="@{/recetas}">
+            Todas
+        </a>
+
+        <a class="btn btn-outline-success" th:href="@{/recetas(filtro='completadas')}">
+            Completadas
+        </a>
+
+        <a class="btn btn-outline-danger" th:href="@{/recetas(filtro='pendientes')}">
+            Pendientes
+        </a>
+    </div>
+
+    <div th:if="${param.ok}" class="alert alert-success">
+        Operación realizada correctamente
+    </div>
+
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-striped table-hover align-middle mb-0">
+                    <thead class="table-dark">
+                    <tr>
+                        <th>Nombre</th>
+                        <th>Dificultad</th>
+                        <th>Tiempo</th>
+                        <th>Categoría</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="receta : ${recetas}"
+                        th:classappend="${receta.completada} ? 'table-success' : ''">
+
+                        <td th:text="${receta.nombre}"></td>
+                        <td th:text="${receta.dificultad}"></td>
+                        <td><span th:text="${receta.tiempoMinutos}"></span> min</td>
+                        <td th:text="${receta.categoria != null ? receta.categoria.nombre : 'Sin categoría'}"></td>
+
+                        <td>
+                            <span th:if="${receta.completada}" class="badge bg-success">Completada</span>
+                            <span th:if="${!receta.completada}" class="badge bg-danger">Pendiente</span>
+                        </td>
+
+                        <td>
+                            <div class="d-flex gap-2 flex-wrap">
+                                <a class="btn btn-sm btn-primary"
+                                   th:href="@{/recetas/{id}(id=${receta.id})}">
+                                    Ver
+                                </a>
+
+                                <a class="btn btn-sm btn-secondary"
+                                   th:href="@{/recetas/editar/{id}(id=${receta.id})}">
+                                    Editar
+                                </a>
+
+                                <a class="btn btn-sm btn-success"
+                                   th:if="${!receta.completada}"
+                                   th:href="@{/recetas/completar/{id}(id=${receta.id})}">
+                                    ✔ Completar
+                                </a>
+
+                                <a class="btn btn-sm btn-warning"
+                                   th:if="${receta.completada}"
+                                   th:href="@{/recetas/descompletar/{id}(id=${receta.id})}">
+                                    ❌ Desmarcar
+                                </a>
+
+                                <a class="btn btn-sm btn-danger"
+                                   th:href="@{/recetas/eliminar/{id}(id=${receta.id})}"
+                                   onclick="return confirm('¿Seguro que quieres eliminar esta receta?')">
+                                    <i class="fa-solid fa-trash"></i> Eliminar
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
